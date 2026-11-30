@@ -1,0 +1,317 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A1B2C3D40000000000000002 /* MotoRutaApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D40000000000000001 /* MotoRutaApp.swift */; };
+		A1B2C3D40000000000000004 /* Rodada.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D40000000000000003 /* Rodada.swift */; };
+		A1B2C3D40000000000000006 /* InclinometroModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D40000000000000005 /* InclinometroModel.swift */; };
+		A1B2C3D40000000000000008 /* SoundPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D40000000000000007 /* SoundPlayer.swift */; };
+		A1B2C3D4000000000000000A /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D40000000000000009 /* ContentView.swift */; };
+		A1B2C3D4000000000000000C /* InclinometroView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4000000000000000B /* InclinometroView.swift */; };
+		A1B2C3D4000000000000000E /* FormularioRodadaView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4000000000000000D /* FormularioRodadaView.swift */; };
+		A1B2C3D40000000000000010 /* RodadasListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4000000000000000F /* RodadasListView.swift */; };
+		A1B2C3D40000000000000012 /* RodadaDetalleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D40000000000000011 /* RodadaDetalleView.swift */; };
+		A1B2C3D40000000000000014 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A1B2C3D40000000000000013 /* Assets.xcassets */; };
+		A1B2C3D40000000000000016 /* motor.wav in Resources */ = {isa = PBXBuildFile; fileRef = A1B2C3D40000000000000015 /* motor.wav */; };
+		A1B2C3D40000000000000018 /* claxon.wav in Resources */ = {isa = PBXBuildFile; fileRef = A1B2C3D40000000000000017 /* claxon.wav */; };
+		A1B2C3D4000000000000001A /* alerta.wav in Resources */ = {isa = PBXBuildFile; fileRef = A1B2C3D40000000000000019 /* alerta.wav */; };
+		A1B2C3D4000000000000001C /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4000000000000001B /* Preview Assets.xcassets */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		A1B2C3D4000000000000001D /* MotoRuta.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MotoRuta.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A1B2C3D40000000000000001 /* MotoRutaApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MotoRutaApp.swift; sourceTree = "<group>"; };
+		A1B2C3D40000000000000003 /* Rodada.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Rodada.swift; sourceTree = "<group>"; };
+		A1B2C3D40000000000000005 /* InclinometroModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InclinometroModel.swift; sourceTree = "<group>"; };
+		A1B2C3D40000000000000007 /* SoundPlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundPlayer.swift; sourceTree = "<group>"; };
+		A1B2C3D40000000000000009 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		A1B2C3D4000000000000000B /* InclinometroView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InclinometroView.swift; sourceTree = "<group>"; };
+		A1B2C3D4000000000000000D /* FormularioRodadaView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FormularioRodadaView.swift; sourceTree = "<group>"; };
+		A1B2C3D4000000000000000F /* RodadasListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RodadasListView.swift; sourceTree = "<group>"; };
+		A1B2C3D40000000000000011 /* RodadaDetalleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RodadaDetalleView.swift; sourceTree = "<group>"; };
+		A1B2C3D40000000000000013 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		A1B2C3D40000000000000015 /* motor.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = motor.wav; sourceTree = "<group>"; };
+		A1B2C3D40000000000000017 /* claxon.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = claxon.wav; sourceTree = "<group>"; };
+		A1B2C3D40000000000000019 /* alerta.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = alerta.wav; sourceTree = "<group>"; };
+		A1B2C3D4000000000000001B /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		A1B2C3D40000000000000025 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		A1B2C3D4000000000000001E = {
+			isa = PBXGroup;
+			children = (
+				A1B2C3D40000000000000020 /* MotoRuta */,
+				A1B2C3D4000000000000001F /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		A1B2C3D4000000000000001F /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A1B2C3D4000000000000001D /* MotoRuta.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		A1B2C3D40000000000000020 /* MotoRuta */ = {
+			isa = PBXGroup;
+			children = (
+				A1B2C3D40000000000000001 /* MotoRutaApp.swift */,
+				A1B2C3D40000000000000003 /* Rodada.swift */,
+				A1B2C3D40000000000000005 /* InclinometroModel.swift */,
+				A1B2C3D40000000000000007 /* SoundPlayer.swift */,
+				A1B2C3D40000000000000009 /* ContentView.swift */,
+				A1B2C3D4000000000000000B /* InclinometroView.swift */,
+				A1B2C3D4000000000000000D /* FormularioRodadaView.swift */,
+				A1B2C3D4000000000000000F /* RodadasListView.swift */,
+				A1B2C3D40000000000000011 /* RodadaDetalleView.swift */,
+				A1B2C3D40000000000000013 /* Assets.xcassets */,
+				A1B2C3D40000000000000015 /* motor.wav */,
+				A1B2C3D40000000000000017 /* claxon.wav */,
+				A1B2C3D40000000000000019 /* alerta.wav */,
+				A1B2C3D40000000000000021 /* Preview Content */,
+			);
+			path = MotoRuta;
+			sourceTree = "<group>";
+		};
+		A1B2C3D40000000000000021 /* Preview Content */ = {
+			isa = PBXGroup;
+			children = (
+				A1B2C3D4000000000000001B /* Preview Assets.xcassets */,
+			);
+			path = "Preview Content";
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A1B2C3D40000000000000022 /* MotoRuta */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A1B2C3D4000000000000002C /* Build configuration list for PBXNativeTarget "MotoRuta" */;
+			buildPhases = (
+				A1B2C3D40000000000000024 /* Sources */,
+				A1B2C3D40000000000000025 /* Frameworks */,
+				A1B2C3D40000000000000026 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = MotoRuta;
+			productName = MotoRuta;
+			productReference = A1B2C3D4000000000000001D /* MotoRuta.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A1B2C3D40000000000000023 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1520;
+				LastUpgradeCheck = 1520;
+				TargetAttributes = {
+					A1B2C3D40000000000000022 = {
+						CreatedOnToolsVersion = 15.2;
+					};
+				};
+			};
+			buildConfigurationList = A1B2C3D4000000000000002B /* Build configuration list for PBXProject "MotoRuta" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = es;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				es,
+				Base,
+			);
+			mainGroup = A1B2C3D4000000000000001E;
+			productRefGroup = A1B2C3D4000000000000001F /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A1B2C3D40000000000000022 /* MotoRuta */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		A1B2C3D40000000000000026 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A1B2C3D40000000000000014 /* Assets.xcassets in Resources */,
+				A1B2C3D40000000000000016 /* motor.wav in Resources */,
+				A1B2C3D40000000000000018 /* claxon.wav in Resources */,
+				A1B2C3D4000000000000001A /* alerta.wav in Resources */,
+				A1B2C3D4000000000000001C /* Preview Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		A1B2C3D40000000000000024 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A1B2C3D40000000000000002 /* MotoRutaApp.swift in Sources */,
+				A1B2C3D40000000000000004 /* Rodada.swift in Sources */,
+				A1B2C3D40000000000000006 /* InclinometroModel.swift in Sources */,
+				A1B2C3D40000000000000008 /* SoundPlayer.swift in Sources */,
+				A1B2C3D4000000000000000A /* ContentView.swift in Sources */,
+				A1B2C3D4000000000000000C /* InclinometroView.swift in Sources */,
+				A1B2C3D4000000000000000E /* FormularioRodadaView.swift in Sources */,
+				A1B2C3D40000000000000010 /* RodadasListView.swift in Sources */,
+				A1B2C3D40000000000000012 /* RodadaDetalleView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		A1B2C3D40000000000000027 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				SDKROOT = iphoneos;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		A1B2C3D40000000000000028 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				SDKROOT = iphoneos;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		A1B2C3D40000000000000029 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "\"MotoRuta/Preview Content\"";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = MotoRuta;
+				INFOPLIST_KEY_NSMotionUsageDescription = "MotoRuta usa el sensor de movimiento para medir la inclinación de tu moto en las curvas.";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "MotoRuta necesita acceso a tus fotos para agregar una imagen a cada rodada.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.itzel.MotoRuta;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		A1B2C3D4000000000000002A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "\"MotoRuta/Preview Content\"";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = MotoRuta;
+				INFOPLIST_KEY_NSMotionUsageDescription = "MotoRuta usa el sensor de movimiento para medir la inclinación de tu moto en las curvas.";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "MotoRuta necesita acceso a tus fotos para agregar una imagen a cada rodada.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.itzel.MotoRuta;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		A1B2C3D4000000000000002B /* Build configuration list for PBXProject "MotoRuta" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A1B2C3D40000000000000027 /* Debug */,
+				A1B2C3D40000000000000028 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A1B2C3D4000000000000002C /* Build configuration list for PBXNativeTarget "MotoRuta" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A1B2C3D40000000000000029 /* Debug */,
+				A1B2C3D4000000000000002A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = A1B2C3D40000000000000023 /* Project object */;
+}

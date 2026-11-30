@@ -1,0 +1,39 @@
+# Configuración de Codemagic para MotoRuta
+# Genera:
+#  - MotoRuta-Appetize.zip -> build de simulador para subir a Appetize
+#  - MotoRuta.ipa          -> IPA para iPhone (sin firmar)
+workflows:
+  motoruta:
+    name: MotoRuta - IPA y Appetize
+    instance_type: mac_mini_m2
+    max_build_duration: 30
+    environment:
+      xcode: latest
+    scripts:
+      - name: Versión de Xcode
+        script: xcodebuild -version
+
+      - name: Compilar para simulador (Appetize)
+        script: |
+          xcodebuild -project MotoRuta.xcodeproj -scheme MotoRuta \
+            -configuration Release -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build/sim \
+            CODE_SIGNING_ALLOWED=NO build
+          cd build/sim/Build/Products/Release-iphonesimulator
+          zip -qr "$CM_BUILD_DIR/MotoRuta-Appetize.zip" MotoRuta.app
+
+      - name: Compilar para iPhone (IPA sin firmar)
+        script: |
+          xcodebuild -project MotoRuta.xcodeproj -scheme MotoRuta \
+            -configuration Release -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build/device \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build
+          mkdir -p Payload
+          cp -R build/device/Build/Products/Release-iphoneos/MotoRuta.app Payload/
+          zip -qr "$CM_BUILD_DIR/MotoRuta.ipa" Payload
+
+    artifacts:
+      - MotoRuta-Appetize.zip
+      - MotoRuta.ipa
