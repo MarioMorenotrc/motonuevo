@@ -2,6 +2,7 @@
 # Genera:
 #  - MotoRuta-Appetize.zip -> build de simulador para subir a Appetize
 #  - MotoRuta.ipa          -> IPA para iPhone (sin firmar)
+# El script busca MotoRuta.xcodeproj aunque esté dentro de una subcarpeta.
 workflows:
   motoruta:
     name: MotoRuta - IPA y Appetize
@@ -10,11 +11,25 @@ workflows:
     environment:
       xcode: latest
     scripts:
-      - name: Versión de Xcode
-        script: xcodebuild -version
+      - name: Buscar el proyecto
+        script: |
+          set -e
+          echo "Archivos del repositorio:"
+          find . -maxdepth 3 -not -path "./.git*" | sort
+          PROYECTO=$(find . -maxdepth 4 -name "MotoRuta.xcodeproj" -not -path "*/build/*" | head -n 1)
+          if [ -z "$PROYECTO" ]; then
+            echo "ERROR: no se encontró MotoRuta.xcodeproj en el repositorio."
+            echo "Revisa que hayas subido la carpeta MotoRuta.xcodeproj completa."
+            exit 1
+          fi
+          CARPETA=$(cd "$(dirname "$PROYECTO")" && pwd)
+          echo "Proyecto encontrado en: $CARPETA"
+          echo "PROYECTO_DIR=$CARPETA" >> $CM_ENV
 
       - name: Compilar para simulador (Appetize)
         script: |
+          set -e
+          cd "$PROYECTO_DIR"
           xcodebuild -project MotoRuta.xcodeproj -scheme MotoRuta \
             -configuration Release -sdk iphonesimulator \
             -destination 'generic/platform=iOS Simulator' \
@@ -25,12 +40,14 @@ workflows:
 
       - name: Compilar para iPhone (IPA sin firmar)
         script: |
+          set -e
+          cd "$PROYECTO_DIR"
           xcodebuild -project MotoRuta.xcodeproj -scheme MotoRuta \
             -configuration Release -sdk iphoneos \
             -destination 'generic/platform=iOS' \
             -derivedDataPath build/device \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build
-          mkdir -p Payload
+          rm -rf Payload && mkdir -p Payload
           cp -R build/device/Build/Products/Release-iphoneos/MotoRuta.app Payload/
           zip -qr "$CM_BUILD_DIR/MotoRuta.ipa" Payload
 
