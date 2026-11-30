@@ -21,7 +21,13 @@ final class SoundPlayer {
     private var players: [Efecto: AVAudioPlayer] = [:]
 
     private init() {
-        try? AVAudioSession.sharedInstance().setCategory(.ambient)
+        do {
+            // .playback suena aunque el iPhone esté en modo silencio
+            try AVAudioSession.sharedInstance().setCategory(.playback, mode: .default)
+            try AVAudioSession.sharedInstance().setActive(true)
+        } catch {
+            print("Error al configurar el audio: \(error.localizedDescription)")
+        }
     }
 
     func play(_ efecto: Efecto) {
@@ -39,13 +45,18 @@ final class SoundPlayer {
     }
 
     private func cargar(_ nombre: String, ext: String) -> AVAudioPlayer? {
-        guard let url = Bundle.main.url(forResource: nombre, withExtension: ext),
-              let player = try? AVAudioPlayer(contentsOf: url) else {
+        guard let url = Bundle.main.url(forResource: nombre, withExtension: ext) else {
             print("No se encontró \(nombre).\(ext) en la app")
             return nil
         }
-        player.volume = 0.8
-        player.prepareToPlay()
-        return player
+        do {
+            let player = try AVAudioPlayer(contentsOf: url)
+            player.volume = 1.0
+            player.prepareToPlay()
+            return player
+        } catch {
+            print("No se pudo cargar \(nombre).\(ext): \(error.localizedDescription)")
+            return nil
+        }
     }
 }
