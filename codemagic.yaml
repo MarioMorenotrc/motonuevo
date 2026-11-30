@@ -2,7 +2,8 @@
 # Genera:
 #  - MotoRuta-Appetize.zip -> build de simulador para subir a Appetize
 #  - MotoRuta.ipa          -> IPA para iPhone (sin firmar)
-# El script busca MotoRuta.xcodeproj aunque esté dentro de una subcarpeta.
+# Si los archivos se subieron sueltos (sin carpetas), el primer paso
+# reconstruye la estructura del proyecto antes de compilar.
 workflows:
   motoruta:
     name: MotoRuta - IPA y Appetize
@@ -11,19 +12,58 @@ workflows:
     environment:
       xcode: latest
     scripts:
-      - name: Buscar el proyecto
+      - name: Preparar el proyecto
         script: |
           set -e
-          echo "Archivos del repositorio:"
-          find . -maxdepth 3 -not -path "./.git*" | sort
-          PROYECTO=$(find . -maxdepth 4 -name "MotoRuta.xcodeproj" -not -path "*/build/*" | head -n 1)
-          if [ -z "$PROYECTO" ]; then
-            echo "ERROR: no se encontró MotoRuta.xcodeproj en el repositorio."
-            echo "Revisa que hayas subido la carpeta MotoRuta.xcodeproj completa."
+          PROYECTO=$(find . -maxdepth 4 -name "MotoRuta.xcodeproj" -not -path "*/build/*" -not -path "./armado/*" | head -n 1)
+
+          if [ -n "$PROYECTO" ]; then
+            CARPETA=$(cd "$(dirname "$PROYECTO")" && pwd)
+            echo "Proyecto encontrado en: $CARPETA"
+          elif [ -f project.pbxproj ]; then
+            echo "Los archivos están sueltos: reconstruyendo carpetas..."
+            CARPETA="$CM_BUILD_DIR/armado"
+            P="$CARPETA/MotoRuta.xcodeproj"
+            S="$CARPETA/MotoRuta"
+            A="$S/Assets.xcassets"
+            rm -rf "$CARPETA"
+            mkdir -p "$P/project.xcworkspace/xcshareddata" "$P/xcshareddata/xcschemes" \
+                     "$A/AccentColor.colorset" "$A/AppIcon.appiconset" \
+                     "$A/carretera.imageset" "$A/moto_frente.imageset" "$A/moto_lado.imageset" \
+                     "$S/Preview Content/Preview Assets.xcassets"
+
+            # Proyecto de Xcode
+            cp project.pbxproj "$P/"
+            cp contents.xcworkspacedata "$P/project.xcworkspace/"
+            cp IDEWorkspaceChecks.plist "$P/project.xcworkspace/xcshareddata/"
+            cp MotoRuta.xcscheme "$P/xcshareddata/xcschemes/"
+
+            # Código y sonidos
+            cp ./*.swift ./*.wav "$S/"
+
+            # Imágenes
+            cp AppIcon.png "$A/AppIcon.appiconset/"
+            cp carretera.png "$A/carretera.imageset/"
+            cp moto_frente.png "$A/moto_frente.imageset/"
+            cp moto_lado.png "$A/moto_lado.imageset/"
+
+            # Archivos Contents.json (se escriben de nuevo porque GitHub los renombró)
+            INFO='"info":{"author":"xcode","version":1}'
+            echo "{$INFO}" > "$A/Contents.json"
+            echo "{$INFO}" > "$S/Preview Content/Preview Assets.xcassets/Contents.json"
+            echo "{\"colors\":[{\"color\":{\"color-space\":\"srgb\",\"components\":{\"alpha\":\"1.000\",\"blue\":\"0.000\",\"green\":\"0.500\",\"red\":\"1.000\"}},\"idiom\":\"universal\"}],$INFO}" > "$A/AccentColor.colorset/Contents.json"
+            echo "{\"images\":[{\"filename\":\"AppIcon.png\",\"idiom\":\"universal\",\"platform\":\"ios\",\"size\":\"1024x1024\"}],$INFO}" > "$A/AppIcon.appiconset/Contents.json"
+            for img in carretera moto_frente moto_lado; do
+              echo "{\"images\":[{\"filename\":\"$img.png\",\"idiom\":\"universal\"}],$INFO}" > "$A/$img.imageset/Contents.json"
+            done
+
+            echo "Estructura reconstruida:"
+            find "$CARPETA" | sort
+          else
+            echo "ERROR: no se encontró MotoRuta.xcodeproj ni project.pbxproj en el repositorio."
             exit 1
           fi
-          CARPETA=$(cd "$(dirname "$PROYECTO")" && pwd)
-          echo "Proyecto encontrado en: $CARPETA"
+
           echo "PROYECTO_DIR=$CARPETA" >> $CM_ENV
 
       - name: Compilar para simulador (Appetize)
